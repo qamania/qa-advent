@@ -12,6 +12,24 @@ The release index records the example and the agent environments verified for ea
 
 ## Use a skill
 
-Install the entire `skills/<id>/` folder in an Agent Skills directory supported by your agent. Follow the agent's installation instructions, then provide your input and ask it to use the skill. Keep the example files with the folder to reproduce the published result. [Agent Skills specification](https://agentskills.io/specification)
+You can install any skill from this repository with `gh skill install`. From the Git project where you want to use the skill, set `SKILL_ID` to the folder name under `skills/` and run the command for your agent. [GitHub CLI installation reference](https://cli.github.com/manual/gh_skill_install)
+
+```sh
+SKILL_ID='replace-with-a-skill-folder-name'
+
+# Codex
+gh skill install qamania/qa-advent "$SKILL_ID" --agent codex
+
+# Claude Code
+gh skill install qamania/qa-advent "$SKILL_ID" --agent claude-code
+
+# GitHub Copilot
+gh skill install qamania/qa-advent "$SKILL_ID" --agent github-copilot
+
+# Antigravity
+gh skill install qamania/qa-advent "$SKILL_ID" --agent antigravity
+```
+
+These commands install into the current project. Add `--scope user` to install for your user account across projects. For manual installation, copy the entire `skills/<id>/` folder, including its examples, into the skill directory your agent uses. [Agent Skills specification](https://agentskills.io/specification)
 
 To try day 01, give your agent `skills/review-requirements/examples/input.md` and ask it to use `review-requirements` to review the story. The skill needs local Markdown access. Both verified environments identified the missing handling-fee rule, cited RET-AC-02, and asked the product owner how the fee should be handled on a partial return. Compare the decisions your agent identifies with the sample review after the run.
