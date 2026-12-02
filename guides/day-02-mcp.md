@@ -2,6 +2,8 @@
 
 Connect Jira and Testomat.io to Codex with OAuth. Both connections work in Codex CLI and in the Codex Desktop app. Use Jira to read a story and add a question for the product owner after reviewing the draft. Use Testomat.io to check the selected test project.
 
+For Claude Code, GitHub Copilot, Gemini CLI, and similar agents, see [Other MCP clients](#other-mcp-clients).
+
 You need a Jira Cloud account that can view the story and add comments, and access to a Testomat.io project with **MCP Server** available from its Tests page. Install the day 01 requirements review skill in the repository you open in Codex. [Skill installation](../README.md#use-a-skill) · [Requirements review skill](../skills/review-requirements/SKILL.md)
 
 ## Jira
@@ -29,6 +31,14 @@ Codex Desktop and Codex CLI share MCP settings on the same local Codex host. Aft
 You can also add the servers directly in Desktop. In **Settings → MCP servers**, select **Add server**, choose **Streamable HTTP**, and enter each server name and URL from the commands above. Save the settings, restart the app when prompted, and complete OAuth. [Desktop setup](https://learn.chatgpt.com/docs/extend/mcp#configure-in-the-chatgpt-desktop-app)
 
 In the demo, a Codex Desktop chat identified the connected Testomat.io project and reported its test-case count. You can use the same Jira and Testomat.io prompts below in either client.
+
+## Other MCP clients
+
+The workflow is similar across MCP clients. Get the server URL from its publisher, add it to your client, sign in, and verify access with a read-only request. The command, settings location, and authentication support depend on the client and where it runs. Start with the MCP server publisher’s documentation for the endpoint and sign-in requirements. [Atlassian MCP setup](https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/) · [Testomat.io connector URL](https://docs.testomat.io/tutorials/connect-claude-to-testomat/#copy-the-connector-url)
+
+- **Claude Code.** Follow Atlassian’s Claude Code steps for Jira. For Testomat.io, add the project’s connector URL as a remote HTTP server and complete OAuth from `/mcp`. [Atlassian setup for Claude Code](https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/#Claude-Code) · [Claude Code remote HTTP setup](https://code.claude.com/docs/en/mcp#option-1-add-a-remote-http-server)
+- **GitHub Copilot in VS Code.** Use Atlassian’s VS Code instructions for Jira. For Testomat.io, run **MCP: Add Server**, choose **HTTP**, paste the project’s connector URL, and follow the sign-in prompt. [Atlassian setup for VS Code](https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/#VS-Code---GitHub-Copilot) · [VS Code setup by URL](https://code.visualstudio.com/docs/agent-customization/mcp-servers#_add-a-server-by-url-or-command) · [Copilot CLI MCP setup](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers)
+- **Gemini CLI.** Use the remote HTTP setup and OAuth instructions with the server URL from the publisher. [Gemini CLI MCP setup](https://geminicli.com/docs/tools/mcp-server/)
 
 ## Try both connections
 
