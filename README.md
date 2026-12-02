@@ -9,7 +9,7 @@ The release index records each example or walkthrough and its verified agent env
 | Day | Skill or guide | Example | Agent environments |
 | --- | --- | --- | --- |
 | 01 | [Review requirements](skills/review-requirements/SKILL.md) | [Return story](skills/review-requirements/examples/input.md) and [sample review](skills/review-requirements/examples/output.md) | Codex CLI 0.171.0-alpha.13.2, GitHub Copilot CLI 1.0.115-7 |
-| 02 | [Connect Jira and Testomat.io over MCP](guides/day-02-mcp.md) | Review a Jira story and check a Testomat.io project | Codex CLI 0.172.0 |
+| 02 | [Connect Jira and Testomat.io over MCP](guides/day-02-mcp.md) | Review a Jira story and check a Testomat.io project | Codex CLI 0.172.0, Codex Desktop |
 
 ## Use a skill
 
