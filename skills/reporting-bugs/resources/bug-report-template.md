@@ -1,67 +1,43 @@
-# Bug Report
+# Jira Bug template
 
-## Title
+## Summary
 
-[Surface] - [Broken behavior] when [trigger]
+[What goes wrong] when [the action, event, or state that triggers it]
 
-## Severity
+## Description
 
-- Level: Critical / High / Medium / Low
-- Justification: [user or business impact in one sentence]
+**PRECONDITIONS**
 
-## Confidence
+- [Required record, permissions, integration, or setup]
+- [Starting status or state]
 
-- Confirmed / Likely / Suspected
+**STEPS**
 
-## Reproducibility
+1. [First action and the person or system that performs it]
+2. [Next action or event]
+3. [Action or check where the problem becomes visible]
 
-- Always / Intermittent / Seen once / Not reproduced yet
+**EXPECTED RESULT**
 
-## Environment
+[What the user should be able to do or what the system should show. Include the expected status, transition, or value if it matters.]
 
-- App / URL: [where it happened]
-- Environment: [dev / stage / prod-like]
-- Browser / Device / OS: [if relevant]
-- Build / Commit / Version: [if known]
+**ACTUAL RESULT**
 
-## Preconditions
+[What happens after the same steps. Include the observed status, missing action, wrong value, or exact error. Describe the impact if it is useful for triage.]
 
-- [required state]
-- [required data or role]
+**WORKAROUND** (optional)
 
-## Steps to reproduce
+[How to continue and what extra steps or side effects the workaround introduces. Omit this section if no workaround is known.]
 
-1. [action]
-2. [action]
-3. [action]
+**ENV**
 
-## Actual result
+[Environment, such as PROD or QA. Add the build, browser, or affected integration when relevant.]
 
-[What actually happened]
+**ADDITIONAL EVIDENCE** (optional)
 
-## Expected result
+- [Screenshot, recording, log excerpt, or link]
+- [Related test ticket IDs or timestamp, if relevant]
 
-[What should have happened]
+## Issue management system fields
 
-## User impact
-
-[Why this matters for a user, business flow, or test pipeline]
-
-## Evidence
-
-- Screenshot: [path or note]
-- Video / trace: [path or note]
-- Console / network / payload: [path or note]
-- Timestamp: [if useful]
-
-## Notes / Hypothesis
-
-[Optional. Keep guesses separate from observed facts.]
-
-## Missing evidence
-
-- [only list items that still block confident triage]
-
-## Suggested retest focus
-
-- [where to validate after the fix]
+Set severity in **Severity**. Use **Priority** if the project has no dedicated Severity field.

@@ -119,6 +119,8 @@ When useful, end with one or more of these:
 
 This skill is complete when:
 
+- bug format follows the bug-report-template.md
+- bug report should be in English
 - the bug can be understood without extra chat context
 - reproduction details are explicit or clearly marked as missing
 - severity is justified by impact
