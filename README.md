@@ -12,6 +12,8 @@ The release index records each example or walkthrough and its verified agent env
 | 02 | [Connect Jira and Testomat.io over MCP](guides/day-02-mcp.md) | Review a Jira story and check a Testomat.io project | Codex CLI 0.172.0, Codex Desktop |
 | 03 | [Reporting bugs](skills/reporting-bugs/SKILL.md) | [Return notes](skills/reporting-bugs/examples/input.md) and [sample bug report](skills/reporting-bugs/examples/output.md) | Codex Desktop |
 | 04 | [Test checklist](skills/test-checklist/SKILL.md) | [Return story](skills/test-checklist/examples/input.md) and [sample checklist](skills/test-checklist/examples/output.md) | Codex CLI 0.173.0, Claude Code 2.1.336 |
+| 05 | [Dogfood](skills/dogfood/SKILL.md) | [Returns exploration](skills/dogfood/examples/input.md) and [sample report](skills/dogfood/examples/output.md) | Claude Desktop (Sonnet 5.5) |
+| 06 | [Manual test cases](skills/manual-test-cases/SKILL.md) | [Notebook return requirements](skills/manual-test-cases/examples/input.md) and [sample test case](skills/manual-test-cases/examples/output.md) | Verification pending for this revision |
 
 ## Use a skill
 
@@ -40,3 +42,7 @@ To try day 01, give your agent `skills/review-requirements/examples/input.md` an
 To try day 03, give your agent `skills/reporting-bugs/examples/input.md` and ask it to use `reporting-bugs` to draft a bug report. Compare its steps, actual result, and expected result with the sample. The example includes the relevant requirement and evidence as text.
 
 To try day 04, give your agent `skills/test-checklist/examples/input.md` and ask it to use `test-checklist` to make a short manual checklist. Both verified environments gave every acceptance criterion an item that cites its ID, took the EUR 20.00 expectation from the demo stand rule, and kept the handling-fee question open. Compare your checklist with the sample after the run.
+
+To try day 05, give your browser agent `skills/dogfood/examples/input.md` and ask it to use `dogfood`. In the demo, investigate how an earlier return affects the quantity you can return next. Check the report for the observation that prompted each follow-up and screenshots that support the result.
+
+To try day 06, give your agent `skills/manual-test-cases/examples/input.md` and ask it to use `manual-test-cases`. Check that a colleague can repeat the case from its preconditions and tell whether each step passed. You can also use a Jira story. To save approved cases in Testomat.io, connect it as described in the [day 02 guide](guides/day-02-mcp.md).
