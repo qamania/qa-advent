@@ -14,6 +14,7 @@ The release index records each example or walkthrough and its verified agent env
 | 04 | [Test checklist](skills/test-checklist/SKILL.md) | [Return story](skills/test-checklist/examples/input.md) and [sample checklist](skills/test-checklist/examples/output.md) | Codex CLI 0.173.0, Claude Code 2.1.336 |
 | 05 | [Dogfood](skills/dogfood/SKILL.md) | [Returns exploration](skills/dogfood/examples/input.md) and [sample report](skills/dogfood/examples/output.md) | Claude Desktop (Sonnet 5.5) |
 | 06 | [Manual test cases](skills/manual-test-cases/SKILL.md) | [Notebook return requirements](skills/manual-test-cases/examples/input.md) and [sample test case](skills/manual-test-cases/examples/output.md) | Verification pending for this revision |
+| 07 | [Analyzing regression scope](skills/analyzing-regression-scope/SKILL.md) | [Returns Desk formatter change](skills/analyzing-regression-scope/examples/input.md) and [sample retest plan](skills/analyzing-regression-scope/examples/output.md) | Verification pending for installed invocation |
 
 ## Use a skill
 
