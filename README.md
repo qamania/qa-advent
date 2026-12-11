@@ -17,6 +17,8 @@ The release index records each example or walkthrough and its verified agent env
 
 ## Use a skill
 
+In this repository, `skills/` is the source of truth. Relative links expose the entire directory to Codex through `.agents/skills` and to Claude Code through `.claude/skills`, so new skills are available to both. On Windows, Git must be configured to check out symbolic links (see [Git for Windows](https://gitforwindows.org/symbolic-links.html)).
+
 You can install any skill from this repository with `gh skill install`. From the Git project where you want to use the skill, set `SKILL_ID` to the folder name under `skills/` and run the command for your agent. [GitHub CLI installation reference](https://cli.github.com/manual/gh_skill_install)
 
 ```sh
