@@ -1,0 +1,10 @@
+diff --git a/src/ui/main.ts b/src/ui/main.ts
+index ac4a6d9..639b1e3 100644
+--- a/src/ui/main.ts
++++ b/src/ui/main.ts
+@@ -35 +35 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', {
+-const moneyFormat = new Intl.NumberFormat('en-IE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
++const moneyFormat = new Intl.NumberFormat('en-IE', { style: 'currency', currency });
+@@ -42 +42 @@ function money(cents: number): string {
+-  return `${currency} ${moneyFormat.format(cents / 100)}`;
++  return moneyFormat.format(cents / 100);
