@@ -1,2 +1,7 @@
 .*-local/
+/.local/
+/.playwright-mcp/
+/assets/
+__pycache__/
+*.py[cod]
 .DS_Store
