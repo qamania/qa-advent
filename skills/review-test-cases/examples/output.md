@@ -1,0 +1,15 @@
+# Sample review · document review, no execution
+
+Edited synthesis of two fresh-context reviews of the original four day-06 cases, run with `review-test-cases` on gpt-6.1-sol, medium. One received the separate strategy document; one received only the case text, AC and demo rules. The example input adapts the original IDs to EX-08-01–04. This is not a verbatim model response or an application test result.
+
+The set supports quantity selection and rejection above the available count, remaining quantity after a prior return, and a one-Mug confirmation that changes history from zero entries to exactly one with the preview amount. It includes substantive keyboard and screen-reader assertions.
+
+**Preview after changing quantity remains untested.** EX-08-01 steps 3–4 accept quantities 1 and 2, but assert no preview amount. EX-08-02 and EX-08-04 read the amount only for one Mug. Under RET-AC-02 and demo RET-RULE-03, a preview that always displays EUR 20.00 for Mug could satisfy every current assertion while being wrong for two Mugs. This is a hypothetical false pass, not an observed product defect. Minimal edit: retain EX-08-01 and check the preview after each quantity change: 1 × EUR 20.00 = EUR 20.00, then 2 × EUR 20.00 = EUR 40.00. Exact amounts apply to the demo rule; product fee treatment remains unresolved.
+
+**Fixture restoration needs a reference.** All four cases require the initial QA-1001 fixture, while EX-08-02, EX-08-03 setup and EX-08-04 mutate it. The descriptions do not define restoration. In a shared session, running EX-08-02 first leaves a return behind. Add a common setup reference that restores the fixture before each case and checks empty history; then perform EX-08-03's own setup. If isolation already guarantees this, cite it and close the finding. The absence of that reference does not prove that the environment lacks isolation.
+
+**The accessibility risk is exercised in the written case.** EX-08-04 requires a running screen reader, keyboard operation, visible focus, announced control names, the new quantity value, the refund amount and the new history entry. A claim that it checks only keyboard navigation is unsupported. The separate strategy confirms the obligation and its scope across all three AC; it adds no missing accessibility requirement here because the case already quotes its substance. Without the separate document, full strategy completeness remains unknown.
+
+A reviewer might ask where the keyboard route starts. Treat this as a scope clarification. “Open the form with a mouse, then pass the steps” is not a valid counterexample under the explicit instruction “do not use the mouse.” Do not turn that ambiguity into a demonstrated false pass.
+
+The author can challenge a finding by providing another case that asserts the two-Mug preview, a shared isolation procedure, or an agreed narrower regression scope. Reassess the recommendation against that evidence. No product defect or actual accessibility behavior was established by this review.
