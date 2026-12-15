@@ -15,6 +15,7 @@ The release index records each example or walkthrough and its verified agent env
 | 05 | [Dogfood](skills/dogfood/SKILL.md) | [Returns exploration](skills/dogfood/examples/input.md) and [sample report](skills/dogfood/examples/output.md) | Claude Desktop (Sonnet 5.5) |
 | 06 | [Manual test cases](skills/manual-test-cases/SKILL.md) | [Notebook return requirements](skills/manual-test-cases/examples/input.md) and [sample test case](skills/manual-test-cases/examples/output.md) | Verification pending for this revision |
 | 07 | [Analyzing regression scope](skills/analyzing-regression-scope/SKILL.md) | [Returns Desk formatter change](skills/analyzing-regression-scope/examples/input.md) and [sample retest plan](skills/analyzing-regression-scope/examples/output.md) | Verification pending for installed invocation |
+| 08 | [Review test cases](skills/review-test-cases/SKILL.md) | [Partial-return cases](skills/review-test-cases/examples/input.md), [strategy](skills/review-test-cases/examples/strategy.md) and [sample review](skills/review-test-cases/examples/output.md) | Local repository discovery checked in Codex; installed invocation pending |
 
 ## Use a skill
 
@@ -49,3 +50,5 @@ To try day 04, give your agent `skills/test-checklist/examples/input.md` and ask
 To try day 05, give your browser agent `skills/dogfood/examples/input.md` and ask it to use `dogfood`. In the demo, investigate how an earlier return affects the quantity you can return next. Check the report for the observation that prompted each follow-up and screenshots that support the result.
 
 To try day 06, give your agent `skills/manual-test-cases/examples/input.md` and ask it to use `manual-test-cases`. Check that a colleague can repeat the case from its preconditions and tell whether each step passed. You can also use a Jira story. To save approved cases in Testomat.io, connect it as described in the [day 02 guide](guides/day-02-mcp.md).
+
+To try day 08, start a fresh session in this checkout and ask `$review-test-cases` to review `skills/review-test-cases/examples/input.md` before regression. Read the separate strategy afterwards and ask which conclusions it changes. Ask for a counterexample if you disagree with a finding. Compare with the sample review after your own run. This example is a document review; it does not certify the application or screen-reader behavior.
