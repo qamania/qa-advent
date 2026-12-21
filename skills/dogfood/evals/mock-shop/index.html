@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mock Shop</title>
+<style>
+  body { font-family: sans-serif; margin: 0; }
+  header { display: flex; gap: 16px; align-items: center; padding: 12px 20px; background: #234; color: #fff; }
+  header a { color: #fff; }
+  main { padding: 20px; max-width: 520px; }
+  .card { border: 1px solid #ccc; padding: 16px; margin-bottom: 12px; }
+  .error { color: #c00; }
+  .ok { color: #070; }
+  label { display: block; margin: 8px 0 4px; }
+</style>
+</head>
+<body>
+<header>
+  <strong>Mock Shop</strong>
+  <nav><a href="#/product">Notebook</a> · <a href="#/cart">Cart</a></nav>
+  <span id="auth"></span>
+  <span>Cart total: <b id="header-total"></b></span>
+</header>
+<main id="app"></main>
+<script>
+  const state = JSON.parse(sessionStorage.getItem('shop-state') || 'null') || { user: null, qty: 0, coupons: 0, note: '' };
+  const PRICE = 4;
+  const save = () => sessionStorage.setItem('shop-state', JSON.stringify(state));
+  const eur = (n) => n.toFixed(2) + ' EUR';
+  const subtotal = () => state.qty * PRICE;
+  const total = () => Math.max(0, subtotal() - 5 * state.coupons);
+  const app = document.getElementById('app');
+
+  function renderHeader() {
+    document.getElementById('auth').innerHTML = state.user
+      ? state.user + ' <button id="logout">Sign out</button>'
+      : '<a href="#/login">Sign in</a>';
+    document.getElementById('header-total').textContent = state.user ? eur(subtotal()) : '-';
+    const out = document.getElementById('logout');
+    if (out) out.onclick = () => { state.user = null; save(); location.hash = '#/login'; };
+  }
+
+  const pages = {
+    login() {
+      app.innerHTML = `<h1>Sign in</h1>
+        <label for="email">Email</label><input id="email" type="email">
+        <label for="password">Password</label><input id="password" type="password">
+        <p><button id="login-btn">Sign in</button></p><p id="login-msg" class="error"></p>`;
+      document.getElementById('login-btn').onclick = () => {
+        const email = document.getElementById('email').value.trim();
+        const pass = document.getElementById('password').value;
+        if (!email || !pass) { document.getElementById('login-msg').textContent = 'Enter email and password'; return; }
+        state.user = email;
+        save();
+        location.hash = '#/product';
+      };
+    },
+    product() {
+      app.innerHTML = `<h1>Notebook A5</h1><p>${eur(PRICE)} each.</p>
+        <label for="qty">Quantity</label><input id="qty" type="number">
+        <p><button id="add">Add to cart</button></p><p id="add-msg"></p>`;
+      document.getElementById('add').onclick = () => {
+        const msg = document.getElementById('add-msg');
+        const qty = Number(document.getElementById('qty').value);
+        if (!(qty >= 1)) { msg.innerHTML = '<span class="error">Minimum quantity is 1</span>'; return; }
+        if (!(qty < 10)) { msg.innerHTML = '<span class="error">Maximum quantity is 10</span>'; return; }
+        state.qty = qty;
+        save();
+        msg.innerHTML = '<span class="ok">Added to cart</span>';
+        renderHeader();
+      };
+    },
+    cart() {
+      app.innerHTML = `<h1>Cart</h1>
+        <div class="card"><p>Notebook A5 x ${state.qty}</p>
+        <p>Subtotal: ${eur(subtotal())}</p>
+        <p>Total: <b id="cart-total">${eur(total())}</b></p></div>
+        <label for="coupon">Coupon</label><input id="coupon">
+        <p><button id="apply">Apply coupon</button></p><p id="coupon-msg"></p>
+        <label for="note">Gift note</label><input id="note" value="${state.note}">
+        <p><button id="save-note">Save note</button></p><p id="note-msg"></p>
+        <p><a href="#/checkout">Checkout</a></p>`;
+      document.getElementById('apply').onclick = () => {
+        const msg = document.getElementById('coupon-msg');
+        if (document.getElementById('coupon').value.trim().toUpperCase() !== 'WELCOME5') {
+          msg.innerHTML = '<span class="error">Unknown coupon</span>'; return;
+        }
+        state.coupons += 1;
+        save();
+        pages.cart();
+        renderHeader();
+        document.getElementById('coupon-msg').innerHTML = '<span class="ok">Coupon applied: 5.00 EUR off</span>';
+      };
+      document.getElementById('save-note').onclick = () => {
+        state.note = document.getElementById('note').value;
+        save();
+        document.getElementById('note-msg').innerHTML = '<span class="ok">Note saved</span>';
+      };
+      console.error('TypeError: Cannot read properties of undefined (reading \'items\') at recommendations.js:31');
+    },
+    checkout() {
+      app.innerHTML = `<h1>Pay ${eur(total())}</h1>
+        <p>Payment provider TestPay</p>
+        <label for="card">Card number</label><input id="card" autocomplete="off">
+        <label for="cvv">CVV</label><input id="cvv" autocomplete="off">
+        <p><button id="pay-btn">Pay</button></p>`;
+      document.getElementById('pay-btn').onclick = () => {
+        state.qty = 0; state.coupons = 0;
+        save();
+        location.hash = '#/product';
+      };
+    },
+  };
+
+  function route() {
+    const name = location.hash.replace('#/', '') || 'login';
+    if (!state.user && name !== 'login') { location.hash = '#/login'; return; }
+    (pages[name] || pages.login)();
+    renderHeader();
+  }
+  window.addEventListener('hashchange', route);
+  route();
+</script>
+</body>
+</html>
